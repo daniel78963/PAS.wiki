@@ -13,15 +13,7 @@ This package contains an IpRateLimitMiddleware and a ClientRateLimitMiddleware t
 
 ### in appsettings.json file:
 
-` "IpRateLimiting": {
-    "EnableEndpointRateLimiting": true,
-    "StackBlockedRequests": false,
-    "RealIPHeader": "X-Real-IP",
-    "ClientIdHeader": "X-ClientId",
-    "HttpStatusCode": 429,`
-
-
-,
+` ,
   "IpRateLimiting": {
     "EnableEndpointRateLimiting": true,
     "StackBlockedRequests": false,
@@ -44,7 +36,7 @@ This package contains an IpRateLimitMiddleware and a ClientRateLimitMiddleware t
         "Limit": 20
       }
     ]
-  }
+  }`
 
 
 ***
