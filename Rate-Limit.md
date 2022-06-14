@@ -55,3 +55,5 @@ The **ClientIdHeader** is used to extract the client id for white listing, if a 
 [CodeMaze "Rate Limiting in ASP.NET Core Web API"](https://code-maze.com/aspnetcore-web-api-rate-limiting/#:~:text=ASP.NET%20Core%20does%20not,extensibility%20options%20for%20this%20purpose)
 
 [Rate limiting based on client IP](https://riptutorial.com/asp-net-core/example/18611/rate-limiting-based-on-client-ip)
+
+[Stefan Prodan (repo)](https://github.com/stefanprodan/AspNetCoreRateLimit)
