@@ -9,11 +9,33 @@ This package contains an IpRateLimitMiddleware and a ClientRateLimitMiddleware t
 
 ### in the Program class:
 
-***
+```
+ //Rate Limit
+ // needed to load configuration from appsettings.json
+ builder.Services.AddOptions();
+ // needed to store rate limit counters and ip rules
+ builder.Services.AddMemoryCache();
+ //load general configuration from appsettings.json
+ builder.Services.Configure<IpRateLimitOptions>(builder.Configuration.GetSection("IpRateLimiting"));
+ // inject counter and rules stores
+ builder.Services.AddSingleton<IIpPolicyStore, MemoryCacheIpPolicyStore>();
+ builder.Services.AddSingleton<IRateLimitCounterStore, MemoryCacheRateLimitCounterStore>();
+ // Add framework services.
+ builder.Services.AddInMemoryRateLimiting();
+ // configure the resolvers
+ builder.Services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
+ // https://github.com/aspnet/Hosting/issues/793
+ // the IHttpContextAccessor service is not registered by default.
+ // the clientId/clientIp resolvers use it.
+ builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+ // configuration (resolvers, counter key builders)
+ builder.Services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
+```
 
 ### in appsettings.json file:
 
-` ,
+``` 
+,
   "IpRateLimiting": {
     "EnableEndpointRateLimiting": true,
     "StackBlockedRequests": false,
@@ -36,7 +58,8 @@ This package contains an IpRateLimitMiddleware and a ClientRateLimitMiddleware t
         "Limit": 20
       }
     ]
-  }`
+  }
+```
 
 
 ***
