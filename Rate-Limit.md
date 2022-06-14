@@ -7,12 +7,39 @@ This package contains an IpRateLimitMiddleware and a ClientRateLimitMiddleware t
 * AspNetCoreRateLimit
 * AspNetCoreRateLimit.Redis
 
-in the Program class:
+### in the Program class:
 
 ***
 
-in appsettings.json file:
+### in appsettings.json file:
 
+
+
+
+,
+  "IpRateLimiting": {
+    "EnableEndpointRateLimiting": true,
+    "StackBlockedRequests": false,
+    "RealIPHeader": "X-Real-IP",
+    "ClientIdHeader": "X-ClientId",
+    "HttpStatusCode": 429,
+    "QuotaExceededResponse": {
+      "Content": "{{\"error\":{{\"code\": 1429, \"message\":\"Request bloqued. API calls quota exceeded!\"}}}}",
+      "ContentType":  "application/json"
+    },
+    "GeneralRules": [
+      {
+        "Endpoint": "GET:/products",
+        "Period": "5s",
+        "Limit": 2
+      },
+      {
+        "Endpoint": "*",
+        "Period": "1m",
+        "Limit": 20
+      }
+    ]
+  }
 
 
 ***
@@ -25,3 +52,7 @@ If **StackBlockedRequests** is set to **false** rejected calls are not added to 
 The **RealIpHeader** is used to extract the client IP when your Kestrel server is behind a reverse proxy, if your proxy uses a different header then X-Real-IP use this option to set it up.
 
 The **ClientIdHeader** is used to extract the client id for white listing, if a client id is present in this header and matches a value specified in ClientWhitelist then no rate limits are applied.
+
+***
+https://code-maze.com/aspnetcore-web-api-rate-limiting/#:~:text=ASP.NET%20Core%20does%20not,extensibility%20options%20for%20this%20purpose.
+https://riptutorial.com/asp-net-core/example/18611/rate-limiting-based-on-client-ip
